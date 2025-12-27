@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestitBuffer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container-fluid p-0">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <ul class="nav nav-tabs" id="mainTabs">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-tab="steps" type="button">✅ Шаги</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-tab="result" type="button">❇️ Ожидаемый результат</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-tab="comments" type="button">📖 Комментарии</button>
+                        </li>
+                        <!-- Custom tabs will be added here -->
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-tab="settings" type="button">⚙️ Настройки</button>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-close" id="closeModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="steps-pane">
+                            <div class="items-container" id="stepsContainer"></div>
+                        </div>
+                        <div class="tab-pane" id="result-pane">
+                            <div class="items-container" id="resultContainer"></div>
+                        </div>
+                        <div class="tab-pane" id="comments-pane">
+                            <div class="items-container" id="commentsContainer"></div>
+                        </div>
+                        <!-- Custom tab panes will be added here -->
+                        <div class="tab-pane settings-pane" id="settings-pane">
+                            <div class="settings-content">
+                                <div class="settings-section">
+                                    <h5>Импорт/Экспорт данных</h5>
+                                    <div class="import-export-buttons">
+                                        <button class="btn btn-outline-success" id="importBtn">Импорт из JSON</button>
+                                        <button class="btn btn-outline-primary" id="exportBtn">Экспорт в JSON</button>
+                                    </div>
+                                    <input type="file" id="fileInput" class="file-input" accept=".json">
+                                </div>
+                                
+                                <div class="settings-section">
+                                    <h5>Стандартные вкладки</h5>
+                                    <div id="standardTabsContainer">
+                                        <!-- Standard tabs will be added here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-section">
+                                    <h5>Дополнительные вкладки</h5>
+                                    <div id="customTabsContainer">
+                                        <!-- Custom tabs will be added here -->
+                                    </div>
+				<center>
+                                    <button class="btn btn-outline-primary" id="addTabBtn">+ Добавить вкладку</button>
+				</center>
+                                    <div class="tab-counter" id="tabCounter"></div>
+                                    <div class="max-tabs-alert" id="maxTabsAlert" style="display: none;">
+                                        Достигнуто максимальное количество вкладок (10)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="input-group">
+                        <textarea class="form-control" id="newItemText" placeholder="Введите текст..." rows="1"></textarea>
+                        <button class="btn btn-outline-primary" type="button" id="addItemBtn">+ Добавить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-success copy-alert" id="copyAlert" role="alert">
+            Скопировано!
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

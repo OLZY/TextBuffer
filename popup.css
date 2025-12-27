@@ -1,0 +1,361 @@
+body {
+    width: 700px;
+    height: 500px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 10px 15px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-body {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.modal-footer {
+    padding: 10px 15px;
+    border-top: 1px solid #dee2e6;
+    flex-shrink: 0;
+}
+
+.items-container {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.item {
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+    border: 1px solid #dee2e6;
+    user-select: none;
+}
+
+.item:hover {
+    background-color: #e9ecef;
+}
+
+.item:hover .delete-btn {
+    opacity: 1;
+}
+
+.item:hover .drag-handle {
+    opacity: 1;
+}
+
+.item-text {
+    flex: 1;
+    margin-right: 10px;
+    word-break: break-word;
+    user-select: none;
+}
+
+.delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 18px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    margin-left: 5px;
+}
+
+.delete-btn:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.drag-handle {
+    opacity: 0;
+    cursor: grab;
+    color: #6c757d;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.dragging {
+    opacity: 0.6;
+    background-color: #e3f2fd;
+    border: 1px dashed #2196f3;
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+}
+
+.input-group textarea {
+    resize: none;
+    height: 38px;
+    min-height: 38px;
+    flex: 1;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.input-group .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.copy-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1100;
+    display: none;
+    pointer-events: none;
+}
+
+.nav-tabs .nav-link {
+    color: #6c757d;
+    font-weight: normal;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.nav-tabs .nav-link.active {
+    font-weight: bold;
+    color: #0d6efd;
+    border-bottom: 2px solid #0d6efd;
+    background: none;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: #dee2e6;
+    background: none;
+}
+
+.nav-tabs {
+    border-bottom: 1px solid #dee2e6;
+    flex: 1;
+    margin-right: 10px;
+    display: flex;
+    overflow-x: 0;
+}
+
+.nav-tabs.scrollable {
+    overflow-x: 0;
+}
+
+.nav-tabs .nav-item {
+    margin-bottom: -1px;
+    display: flex;
+    flex-shrink: 0;
+}
+
+.btn-close {
+    flex-shrink: 0;
+}
+
+.tab-pane {
+    display: none;
+    height: 100%;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+.settings-content {
+    padding: 10px 0;
+}
+
+.settings-section {
+    margin-bottom: 20px;
+}
+
+.settings-section h5 {
+    margin-bottom: 10px;
+    color: #495057;
+}
+
+.custom-tab-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.custom-tab-item .drag-handle {
+    margin-right: 10px;
+}
+
+.custom-tab-item input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.tab-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.tab-actions button {
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.dragging-tab {
+    opacity: 0.6;
+    background-color: #e3f2fd;
+}
+
+.import-export-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.import-export-buttons .btn {
+    flex: 1;
+}
+
+.file-input {
+    display: none;
+}
+
+.standard-tab-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.standard-tab-item input {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.tab-counter {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6c757d;
+    text-align: center;
+}
+
+.max-tabs-alert {
+    margin-top: 10px;
+    padding: 8px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    color: #856404;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Скрываем footer в настройках */
+.settings-pane .modal-footer {
+    display: none;
+}
+
+/* Стили для счетчиков символов */
+.text-counter {
+    font-size: 11px;
+    color: #6c757d;
+    text-align: right;
+    margin-top: 5px;
+}
+
+.text-counter.warning {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.tab-name-counter {
+    font-size: 10px;
+    color: #6c757d;
+    margin-top: 2px;
+}
+
+.tab-name-counter.warning {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Улучшаем внешний вид полей ввода */
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.drag-handle-simple {
+    opacity: 0;
+    cursor: grab;
+    color: #6c757d;
+    margin-right: 8px;
+    transition: opacity 0.2s;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.drag-handle-simple:active {
+    cursor: grabbing;
+}
+
+.item:hover .drag-handle-simple,
+.custom-tab-item:hover .drag-handle-simple {
+    opacity: 1;
+}
